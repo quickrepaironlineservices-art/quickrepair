@@ -1,0 +1,31 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-27T13:44:02.272Z",
+  "summary": "All six requirements (REQ-13 through REQ-18) are substantially implemented. FAQSection, LanguagePopup, FloatingCallButton, TrustStatsBar, HowItWorksSection are all created as new components and wired into App.tsx in the correct order. Performance optimizations include React.lazy/Suspense for below-fold sections, delayed feedback queries via useDelayedReady, scroll-triggered animations via useFadeIn, and preconnect hints in index.html. One minor gap exists: REQ-18 explicitly lists HowItWorksSection as a below-fold lazy-loaded section, but in App.tsx it is loaded eagerly and not wrapped in Suspense.",
+  "missing_requirements": [
+    {
+      "id": "REQ-18",
+      "requirement": "Wrap HowItWorksSection in React.lazy + Suspense as it is listed among the below-fold sections to be code-split",
+      "reason": "In App.tsx, HowItWorksSection is imported eagerly (not via React.lazy) and rendered above the Suspense boundaries. REQ-18 explicitly names HowItWorksSection as one of the sections that must be code-split with React.lazy and Suspense.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [],
+  "confidence": 0.88,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/FAQSection.tsx",
+    "frontend/src/components/FloatingCallButton.tsx",
+    "frontend/src/components/HowItWorksSection.tsx",
+    "frontend/src/components/LanguagePopup.tsx",
+    "frontend/src/components/TrustStatsBar.tsx",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "project_state.json"
+  ]
+}

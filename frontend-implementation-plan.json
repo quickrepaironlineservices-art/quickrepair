@@ -1,0 +1,156 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Add FAQ section, language popup, floating Call Now button, trust stats bar, How It Works section, and performance optimizations",
+  "requirements": [
+    {
+      "id": "REQ-13",
+      "summary": "Create an accordion-style FAQ section with at least 8 relevant Q&As covering pricing, booking, response time, service areas, COD payment, and service availability",
+      "acceptanceCriteria": [
+        "FAQSection renders at least 8 Q&A items in an accordion layout",
+        "Each item expands/collapses on click with a smooth CSS transition",
+        "Questions cover pricing, booking, response time, service areas, COD payment",
+        "Styling matches the dark brand theme (#0d0d0d, #FFD700, #FF8C42, white text)",
+        "FAQSection is placed in App.tsx after ContactSection and before Footer"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/FAQSection.tsx",
+          "operation": "create",
+          "description": "Create FAQSection component with accordion-style expand/collapse functionality for at least 8 Q&A items covering pricing (COD payment, service costs), booking process (WhatsApp booking steps), response time (10-minute arrival), service areas (Mumbai West suburbs), and service availability (daily hours). Use dark background (#0d0d0d), accent colors (#FFD700/#FF8C42), and white text. Implement useState for tracking which item is expanded, onClick handlers for toggling, and CSS transitions for smooth expand/collapse. Apply the useFadeIn hook for scroll-triggered entrance animation."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import FAQSection and place it in the component tree after ContactSection and before Footer to match the required section order."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Create a language selection popup modal that appears on first visit, offers four language options, stores the preference in localStorage, and does not show again on subsequent visits",
+      "acceptanceCriteria": [
+        "Popup appears on first visit before any interaction",
+        "Four language buttons rendered: हिंदी, English, বাংলা, தமிழ்",
+        "Clicking any language stores the value in localStorage under 'qr_lang' and closes the popup",
+        "Popup does not appear on subsequent visits if 'qr_lang' is set in localStorage",
+        "Semi-transparent backdrop covers the full viewport",
+        "Popup animates in with a fade/scale entrance and out on dismiss",
+        "Matches dark brand theme"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/LanguagePopup.tsx",
+          "operation": "create",
+          "description": "Create LanguagePopup component that checks localStorage for 'qr_lang' key on mount using useEffect. If not set, display a centered modal overlay with a semi-transparent backdrop and four language buttons: हिंदी (Hindi), English, বাংলা (Bengali), தமிழ் (Tamil). Each button onClick must store the selected language in localStorage under 'qr_lang' and close the popup using useState. Style with dark background (#111111), #FFD700 accent, and fade-in/scale-out CSS animations. The popup should render conditionally based on whether 'qr_lang' exists in localStorage."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import LanguagePopup and render it at the top level of the App component (before or after the QueryClientProvider wrapper) so it overlays all content on first visit."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Add a floating 'Call Now' button fixed to the bottom-right of the screen, positioned directly above the existing FloatingWhatsAppButton",
+      "acceptanceCriteria": [
+        "A fixed floating button linking to tel:8447978940 is always visible on all pages",
+        "Button is positioned above the existing FloatingWhatsAppButton in the bottom-right corner",
+        "Displays a phone icon with 'Call Now' label or tooltip",
+        "Has hover/active visual feedback",
+        "Does not overlap or obscure the FloatingWhatsAppButton"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/FloatingCallButton.tsx",
+          "operation": "create",
+          "description": "Create FloatingCallButton component as a fixed-position button linking to tel:8447978940. Position it in the bottom-right corner with bottom offset larger than FloatingWhatsAppButton (e.g., bottom: 6rem or 7rem) to sit directly above it. Include a phone icon (from lucide-react or similar) with 'Call Now' text or aria-label. Style with brand accent color (#FF8C42 or #FFD700), circular or rounded shape, and hover/active scale or color transition. Ensure it is visible and accessible on all screen sizes without overlapping the WhatsApp button."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import FloatingCallButton and render it alongside FloatingWhatsAppButton at the end of the App component so both floating buttons are always visible."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Add a TrustStatsBar component displaying at least three trust indicators immediately below the HeroSection and above the ServicesSection",
+      "acceptanceCriteria": [
+        "TrustStatsBar component renders three stat items: '500+ Happy Customers', '10-Min Response', '5★ Rated'",
+        "Positioned in App.tsx between HeroSection and ServicesSection",
+        "Responsive: single row on desktop, wraps or scrolls on mobile",
+        "Stat numbers/icons are accented in #FFD700 or #FF8C42",
+        "Fades in when scrolled into view"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/TrustStatsBar.tsx",
+          "operation": "create",
+          "description": "Create TrustStatsBar component displaying three trust indicators: '500+ Happy Customers', '10-Min Response', and '5★ Rated'. Use a flex layout (flex-wrap or horizontal scroll on mobile) with each stat item showing an icon, a number/text in #FFD700 or #FF8C42 accent, and a label in white text. Apply dark background consistent with the site theme. Use the useFadeIn hook to trigger a fade-in animation when the bar scrolls into view."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import TrustStatsBar and place it in the component tree immediately after HeroSection and before ServicesSection to establish trust indicators early in the page flow."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Create a HowItWorksSection component displaying a 3-step process with visual connectors and place it between TrustStatsBar and ServicesSection",
+      "acceptanceCriteria": [
+        "Three steps rendered: Book via WhatsApp, Mechanic Arrives in 10 Min, Problem Solved",
+        "Each step has a numbered badge, icon, title, and description",
+        "Visual connector between steps on desktop layout",
+        "Placed in App.tsx after TrustStatsBar and before ServicesSection",
+        "Styled consistently with dark brand theme"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/HowItWorksSection.tsx",
+          "operation": "create",
+          "description": "Create HowItWorksSection component displaying a 3-step process: Step 1 'Book via WhatsApp' (with messaging icon), Step 2 'Mechanic Arrives in 10 Min' (with clock or location icon), Step 3 'Problem Solved' (with checkmark or wrench icon). Each step must include a numbered badge (1, 2, 3), icon, short title, and one-line description. On desktop, connect the steps visually with an arrow or dashed line using CSS positioning or flex layout. Use dark background, #FFD700/#FF8C42 accent colors for numbers and icons, and white text. Apply the useFadeIn hook for scroll-triggered entrance animation."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import HowItWorksSection and place it in the component tree after TrustStatsBar and before ServicesSection to guide users through the service booking process."
+        }
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "summary": "Implement performance optimizations: lazy load below-fold sections, defer feedback queries, optimize CSS animations to be scroll-triggered only, and add preconnect hints",
+      "acceptanceCriteria": [
+        "Below-fold sections are code-split with React.lazy and Suspense",
+        "Feedback React Query fetch does not fire until after initial page paint (delayed enable)",
+        "No CSS animations execute unconditionally on page load; all entrance animations are scroll-triggered",
+        "frontend/index.html includes <link rel='preconnect'> for icp0.io and identity.ic0.app"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap below-fold sections (ServicesSection, FeedbackSection, AboutSection, ContactSection, FAQSection, HowItWorksSection) in React.lazy + Suspense with lightweight fallback placeholders (e.g., <div>Loading...</div> or spinner). This code-splits these sections so they load after the initial paint, improving perceived performance. Import React.lazy and Suspense from 'react' and apply to each section component individually."
+        },
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Defer React Query feedback fetches (useGetAllFeedback, useGetAverageRating, useGetFeedbackCount) so they do not fire on initial page load. Add an `enabled` flag tied to a delayed state (e.g., set to true after 500ms using useEffect + setTimeout) or use requestIdleCallback to delay query execution until after the initial paint. This prevents backend calls from blocking the initial render."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Review and remove or reduce CSS keyframe animations that fire unconditionally on page load (e.g., animations applied to body or global selectors without visibility checks). Ensure all entrance animations are only applied when elements scroll into view, relying on the useFadeIn hook pattern and scroll-triggered class application rather than automatic page-load animations."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Add <link rel='preconnect'> hints in the <head> section for icp0.io and identity.ic0.app domains to establish early connections and reduce DNS/TLS handshake latency for ICP backend and Internet Identity requests. Place these before the main script tag."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-faqsection-react-component-with-at-least-8-relevant-q-as-covering-pricing-booking-process-response-time-service-areas-cod-payment-and-service-availability-implement-accordion-style-expand-collapse-for-each-item-match-the-dark-themed-design-0d0d0d-background-ffd700-ff8c42-accents-white-text-place-the-faqsection-in-app-tsx-after-the-contactsection-and-before-the-footer",
+      "featureTitle": "Create a FAQSection React component with at least 8 relevant Q&As covering pricing, booking process, response time, service areas, COD payment, and service availability. Implement accordion-style expand/collapse for each item. Match the dark-themed design (#0d0d0d background, #FFD700/#FF8C42 accents, white text). Place the FAQSection in App.tsx after the ContactSection and before the Footer.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/FAQSection.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-languagepopup-react-component-that-appears-as-a-centered-modal-overlay-on-the-first-visit-to-the-website-it-must-offer-four-language-options-hindi-english-bengali-tamil-on-selecting-any-option-store-the-preference-in-localstorage-key-qr-lang-and-dismiss-the-popup-on-subsequent-visits-if-a-preference-is-stored-do-not-show-the-popup-the-popup-must-have-a-dark-themed-design-consistent-with-the-site-111111-background-ffd700-accents-a-semi-transparent-backdrop-and-smooth-fade-in-out-animation",
+      "featureTitle": "Create a LanguagePopup React component that appears as a centered modal overlay on the first visit to the website. It must offer four language options: हिंदी (Hindi), English, বাংলা (Bengali), தமிழ் (Tamil). On selecting any option, store the preference in localStorage (key: 'qr_lang') and dismiss the popup. On subsequent visits, if a preference is stored, do not show the popup. The popup must have a dark-themed design consistent with the site (#111111 background, #FFD700 accents), a semi-transparent backdrop, and smooth fade-in/out animation.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/LanguagePopup.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-floating-call-now-button-fixed-to-the-bottom-right-of-the-screen-positioned-directly-above-the-existing-floatingwhatsappbutton-the-button-must-link-to-tel-8447978940-use-a-phone-icon-and-have-styling-consistent-with-the-brand-use-ff8c42-or-ffd700-accent-color-it-must-be-visible-on-all-screen-sizes-and-have-a-hover-active-state-animation",
+      "featureTitle": "Add a floating 'Call Now' button fixed to the bottom-right of the screen, positioned directly above the existing FloatingWhatsAppButton. The button must link to 'tel:8447978940', use a phone icon, and have styling consistent with the brand (use #FF8C42 or #FFD700 accent color). It must be visible on all screen sizes and have a hover/active state animation.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/FloatingCallButton.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-truststatsbar-react-component-displaying-at-least-three-trust-indicators-500-happy-customers-10-min-response-and-5-rated-place-it-in-app-tsx-immediately-below-the-herosection-and-above-the-servicessection-use-a-horizontally-scrollable-or-flex-wrap-layout-on-mobile-style-with-dark-background-ffd700-ff8c42-accent-numbers-icons-and-white-text-add-a-subtle-fade-in-on-scroll-animation",
+      "featureTitle": "Add a TrustStatsBar React component displaying at least three trust indicators: '500+ Happy Customers', '10-Min Response', and '5★ Rated'. Place it in App.tsx immediately below the HeroSection and above the ServicesSection. Use a horizontally scrollable or flex-wrap layout on mobile. Style with dark background, #FFD700/#FF8C42 accent numbers/icons, and white text. Add a subtle fade-in-on-scroll animation.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/TrustStatsBar.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-howitworkssection-react-component-displaying-a-3-step-process-step-1-book-via-whatsapp-step-2-mechanic-arrives-in-10-min-step-3-problem-solved-each-step-must-have-a-numbered-badge-a-relevant-icon-a-short-title-and-a-one-line-description-connect-the-steps-with-a-visual-connector-arrow-or-line-on-desktop-place-howitworkssection-in-app-tsx-between-the-truststatsbar-and-servicessection-match-the-dark-brand-theme-with-ffd700-ff8c42-accents",
+      "featureTitle": "Create a HowItWorksSection React component displaying a 3-step process: Step 1 'Book via WhatsApp', Step 2 'Mechanic Arrives in 10 Min', Step 3 'Problem Solved'. Each step must have a numbered badge, a relevant icon, a short title, and a one-line description. Connect the steps with a visual connector (arrow or line) on desktop. Place HowItWorksSection in App.tsx between the TrustStatsBar and ServicesSection. Match the dark brand theme with #FFD700/#FF8C42 accents.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/HowItWorksSection.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-17"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-performance-optimizations-across-the-frontend-1-wrap-all-page-sections-below-the-fold-servicessection-feedbacksection-aboutsection-contactsection-faqsection-howitworkssection-in-react-lazy-suspense-with-a-lightweight-fallback-placeholder-so-they-load-after-the-initial-paint-2-defer-the-react-query-fetch-for-feedback-data-usequeries-hooks-so-it-does-not-fire-on-initial-page-load-use-a-short-idle-delay-e-g-500ms-via-settimeout-or-enabled-flag-tied-to-an-idle-state-before-enabling-the-query-3-remove-or-reduce-css-keyframe-animations-that-fire-unconditionally-on-page-load-ensure-entrance-animations-only-trigger-when-the-element-is-visible-via-intersectionobserver-reuse-the-existing-usefadein-hook-pattern-4-add-preconnect-link-hints-in-frontend-index-html-for-icp0-io-and-identity-ic0-app-domains",
+      "featureTitle": "Implement performance optimizations across the frontend: (1) Wrap all page sections below the fold (ServicesSection, FeedbackSection, AboutSection, ContactSection, FAQSection, HowItWorksSection) in React.lazy + Suspense with a lightweight fallback placeholder so they load after the initial paint. (2) Defer the React Query fetch for feedback data (useQueries hooks) so it does not fire on initial page load — use a short idle delay (e.g., 500ms via setTimeout or `enabled` flag tied to an idle state) before enabling the query. (3) Remove or reduce CSS keyframe animations that fire unconditionally on page load; ensure entrance animations only trigger when the element is visible via IntersectionObserver (reuse the existing useFadeIn hook pattern). (4) Add preconnect link hints in frontend/index.html for icp0.io and identity.ic0.app domains.",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/App.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-18"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "kind": "build_request",
+  "title": "Add FAQ section, language popup, floating Call Now button, trust stats bar, How It Works section, and performance optimizations",
+  "projectName": "QuickRepair",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-13",
+      "text": "Create a FAQSection React component with at least 8 relevant Q&As covering pricing, booking process, response time, service areas, COD payment, and service availability. Implement accordion-style expand/collapse for each item. Match the dark-themed design (#0d0d0d background, #FFD700/#FF8C42 accents, white text). Place the FAQSection in App.tsx after the ContactSection and before the Footer.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-assistant-confirm"
+        ],
+        "quotes": [
+          "FAQ Section with relevant Q&As about pricing, booking, response time, service areas, and COD payment"
+        ]
+      },
+      "acceptanceCriteria": [
+        "FAQSection renders at least 8 Q&A items in an accordion layout",
+        "Each item expands/collapses on click with a smooth CSS transition",
+        "Questions cover pricing, booking, response time, service areas, COD payment",
+        "Styling matches the dark brand theme (#0d0d0d, #FFD700, #FF8C42, white text)",
+        "FAQSection is placed in App.tsx after ContactSection and before Footer"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Create a LanguagePopup React component that appears as a centered modal overlay on the first visit to the website. It must offer four language options: हिंदी (Hindi), English, বাংলা (Bengali), தமிழ் (Tamil). On selecting any option, store the preference in localStorage (key: 'qr_lang') and dismiss the popup. On subsequent visits, if a preference is stored, do not show the popup. The popup must have a dark-themed design consistent with the site (#111111 background, #FFD700 accents), a semi-transparent backdrop, and smooth fade-in/out animation.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-assistant-confirm"
+        ],
+        "quotes": [
+          "Language Selection Popup on first visit with 4 options: हिंदी (Hindi), English, বাংলা (Bengali), தமிழ் (Tamil) — dismisses on selection, stores preference so it doesn't show again"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Popup appears on first visit before any interaction",
+        "Four language buttons rendered: हिंदी, English, বাংলা, தமிழ்",
+        "Clicking any language stores the value in localStorage under 'qr_lang' and closes the popup",
+        "Popup does not appear on subsequent visits if 'qr_lang' is set in localStorage",
+        "Semi-transparent backdrop covers the full viewport",
+        "Popup animates in with a fade/scale entrance and out on dismiss",
+        "Matches dark brand theme"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Add a floating 'Call Now' button fixed to the bottom-right of the screen, positioned directly above the existing FloatingWhatsAppButton. The button must link to 'tel:8447978940', use a phone icon, and have styling consistent with the brand (use #FF8C42 or #FFD700 accent color). It must be visible on all screen sizes and have a hover/active state animation.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-assistant-confirm"
+        ],
+        "quotes": [
+          "Floating 'Call Now' button alongside the existing WhatsApp button"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A fixed floating button linking to tel:8447978940 is always visible on all pages",
+        "Button is positioned above the existing FloatingWhatsAppButton in the bottom-right corner",
+        "Displays a phone icon with 'Call Now' label or tooltip",
+        "Has hover/active visual feedback",
+        "Does not overlap or obscure the FloatingWhatsAppButton"
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Add a TrustStatsBar React component displaying at least three trust indicators: '500+ Happy Customers', '10-Min Response', and '5★ Rated'. Place it in App.tsx immediately below the HeroSection and above the ServicesSection. Use a horizontally scrollable or flex-wrap layout on mobile. Style with dark background, #FFD700/#FF8C42 accent numbers/icons, and white text. Add a subtle fade-in-on-scroll animation.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-assistant-confirm"
+        ],
+        "quotes": [
+          "Trust stats bar — e.g. '500+ Happy Customers · 10-Min Response · 5★ Rated'"
+        ]
+      },
+      "acceptanceCriteria": [
+        "TrustStatsBar component renders three stat items: '500+ Happy Customers', '10-Min Response', '5★ Rated'",
+        "Positioned in App.tsx between HeroSection and ServicesSection",
+        "Responsive: single row on desktop, wraps or scrolls on mobile",
+        "Stat numbers/icons are accented in #FFD700 or #FF8C42",
+        "Fades in when scrolled into view"
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Create a HowItWorksSection React component displaying a 3-step process: Step 1 'Book via WhatsApp', Step 2 'Mechanic Arrives in 10 Min', Step 3 'Problem Solved'. Each step must have a numbered badge, a relevant icon, a short title, and a one-line description. Connect the steps with a visual connector (arrow or line) on desktop. Place HowItWorksSection in App.tsx between the TrustStatsBar and ServicesSection. Match the dark brand theme with #FFD700/#FF8C42 accents.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-assistant-confirm"
+        ],
+        "quotes": [
+          "How It Works 3-step section (Book → Mechanic Arrives → Problem Solved)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Three steps rendered: Book via WhatsApp, Mechanic Arrives in 10 Min, Problem Solved",
+        "Each step has a numbered badge, icon, title, and description",
+        "Visual connector between steps on desktop layout",
+        "Placed in App.tsx after TrustStatsBar and before ServicesSection",
+        "Styled consistently with dark brand theme"
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "text": "Implement performance optimizations across the frontend: (1) Wrap all page sections below the fold (ServicesSection, FeedbackSection, AboutSection, ContactSection, FAQSection, HowItWorksSection) in React.lazy + Suspense with a lightweight fallback placeholder so they load after the initial paint. (2) Defer the React Query fetch for feedback data (useQueries hooks) so it does not fire on initial page load — use a short idle delay (e.g., 500ms via setTimeout or `enabled` flag tied to an idle state) before enabling the query. (3) Remove or reduce CSS keyframe animations that fire unconditionally on page load; ensure entrance animations only trigger when the element is visible via IntersectionObserver (reuse the existing useFadeIn hook pattern). (4) Add preconnect link hints in frontend/index.html for icp0.io and identity.ic0.app domains.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-assistant-confirm"
+        ],
+        "quotes": [
+          "Lazy loading for sections below the fold",
+          "Deferred/optimized backend calls (feedback loaded after page paint)",
+          "Reduced CSS animations on initial load",
+          "Preconnect hints and asset optimization"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Below-fold sections are code-split with React.lazy and Suspense",
+        "Feedback React Query fetch does not fire until after initial page paint (delayed enable)",
+        "No CSS animations execute unconditionally on page load; all entrance animations are scroll-triggered",
+        "frontend/index.html includes <link rel='preconnect'> for icp0.io and identity.ic0.app"
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify files under frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, or frontend/src/components/ui",
+    "Do not change any existing service prices (Plumber ₹499, Electrician ₹299, Fan/Cooler ₹199, AC Repair ₹479, Mechanic ₹399)",
+    "Do not change any existing WhatsApp or phone number links",
+    "Backend schema must not change — no new Motoko types or state variables required"
+  ],
+  "nonGoals": [
+    "Actual multilingual translation of website content — the language popup only records preference and dismisses; content remains in English",
+    "Backend changes for language preference storage",
+    "Animated counters that fetch real data from the backend for trust stats",
+    "Changes to existing Header, NavigationDrawer, HeroSection, or Footer components beyond what is required"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}
